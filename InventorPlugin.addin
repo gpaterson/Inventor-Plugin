@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{4D7B730F-0C52-45F7-B2D4-A089F7E44D4B}</ClassId>
+  <ClientId>{4D7B730F-0C52-45F7-B2D4-A089F7E44D4B}</ClientId>
+  <DisplayName>Inventor Barebones Plugin</DisplayName>
+  <Description>Minimal ApplicationAddInServer implementation.</Description>
+  <Assembly>InventorPlugin.dll</Assembly>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+</Addin>
