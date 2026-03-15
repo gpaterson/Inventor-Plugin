@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>InventorPluginApp</RootNamespace>
+    <AssemblyName>InventorPluginApp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Inventor" />
+    <ProjectReference Include="..\InventorPlugin.csproj" />
+  </ItemGroup>
+</Project>

@@ -20,12 +20,14 @@ namespace InventorPlugin
         private static readonly string LogPath = Path.Combine(LogDirectory, "plugin.log");
 
         private Inventor.Application _inventorApplication;
+        private InventorPluginApi _api;
         private ButtonDefinition _helloButton;
         private RibbonPanel _helloPanel;
 
         public void Activate(ApplicationAddInSite addInSiteObject, bool firstTime)
         {
             _inventorApplication = addInSiteObject.Application;
+            _api = new InventorPluginApi(_inventorApplication);
             LogInfo("Activate called.");
             CreateHelloButton();
         }
@@ -55,6 +57,7 @@ namespace InventorPlugin
                 _inventorApplication = null;
             }
 
+            _api = null;
             LogInfo("Deactivate called.");
 
             GC.Collect();
@@ -65,7 +68,7 @@ namespace InventorPlugin
         {
         }
 
-        public object Automation => null;
+        public object Automation => _api;
 
         private void CreateHelloButton()
         {
