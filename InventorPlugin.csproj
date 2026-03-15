@@ -1,15 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <OutputType>Library</OutputType>
     <RootNamespace>InventorPlugin</RootNamespace>
     <AssemblyName>InventorPlugin</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <RegisterForComInterop>true</RegisterForComInterop>
     <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <InventorVersion>2026</InventorVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="Inventor" />
+    <PackageReference Include="Autodesk.Inventor.Sdk" Version="1.0.3" />
   </ItemGroup>
 </Project>

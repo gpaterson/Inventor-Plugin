@@ -40,7 +40,25 @@ The add-in writes lightweight runtime logs for startup, ribbon placement attempt
 
 ## Build and load
 
-1. Build on **Windows** with Inventor installed (required for the `Inventor` COM interop reference).
-2. Build the project to produce `InventorPlugin.dll`.
-3. Copy `InventorPlugin.dll` and `InventorPlugin.addin` into your Inventor AddIns folder (for example: `%APPDATA%\Autodesk\Inventor Addins\`).
-4. Start Inventor and enable the add-in from Add-In Manager if needed.
+The project targets `net8.0-windows` and uses the [`Autodesk.Inventor.Sdk`](https://www.nuget.org/packages/Autodesk.Inventor.Sdk) NuGet package to provide the Inventor interop assembly. No local Inventor installation is required to build.
+
+### CI (GitHub Actions)
+
+Every push and pull request to `main` triggers the `Build` workflow (`.github/workflows/build.yml`), which:
+
+1. Restores NuGet packages.
+2. Builds in Release configuration on `windows-latest`.
+3. Uploads `InventorPlugin.dll` as a downloadable build artifact.
+
+### Local build
+
+```
+dotnet build --configuration Release
+```
+
+The output DLL is written to `bin\Release\net8.0-windows\InventorPlugin.dll`.
+
+### Load into Inventor
+
+1. Copy `InventorPlugin.dll` and `InventorPlugin.addin` into your Inventor AddIns folder (for example: `%APPDATA%\Autodesk\Inventor Addins\`).
+2. Start Inventor and enable the add-in from Add-In Manager if needed.
